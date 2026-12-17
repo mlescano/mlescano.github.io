@@ -10,11 +10,11 @@ highlights:
   - "Configuración de troncales y seguridad SSL"
   - "Base lista para extender a futuro"
 ---
-### El Desafío
+## El Desafío
 La telefonía seguía siendo analógica: inflexible, sin posibilidad real de integrar más líneas o extenderla a futuro sin agregar hardware físico por cada ampliación.
 
-### La Solución
+## La Solución
 Sustituí el sistema analógico por una infraestructura **VoIP basada en Issabel 5** corriendo sobre contenedores, lo que facilita actualizarla y escalarla sin depender de una central telefónica física. El proyecto incluyó la configuración de troncales y seguridad SSL para las comunicaciones.
 
-### Resultado
+## Resultado
 La implementación quedó funcionando a nivel interno, con la base técnica lista para una futura extensión — correr sobre contenedores significa que ampliar el sistema no depende de comprar e instalar hardware adicional, sino de desplegar más capacidad sobre la misma plataforma.

@@ -575,7 +575,7 @@ const chipsOf = (s: string) => s.split(' · ').map((x) => x.trim());
                   <span class="fn">{p.num}</span>
                   <span class="fc">En planificación</span>
                 </div>
-                <h4>{p.titulo}</h4>
+                <h3>{p.titulo}</h3>
                 <p>{p.desc}</p>
               </div>
             ))
@@ -596,10 +596,10 @@ const chipsOf = (s: string) => s.split(' · ').map((x) => x.trim());
               <a class="note rv" href={n.href}>
                 <span class="ny">{n.year}</span>
                 <div>
-                  <h4>
+                  <h3>
                     {n.title}
                     {n.isCase && <span class="state">Caso</span>}
-                  </h4>
+                  </h3>
                   <p>{n.summary}</p>
                 </div>
               </a>

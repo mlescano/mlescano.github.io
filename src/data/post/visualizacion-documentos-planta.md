@@ -10,11 +10,11 @@ highlights:
   - "Integración con almacenamiento de objetos on-premise"
   - "Menos errores por versiones obsoletas de planos"
 ---
-### El Desafío
+## El Desafío
 En las áreas de armado y prueba se trabajaba con planos y documentos técnicos en papel, o con copias digitales sueltas. El riesgo era real: si alguien armaba algo con una versión vieja del plano, el error aparecía recién en producción.
 
-### La Solución
+## La Solución
 Desplegué terminales en planta con acceso a la red interna, integradas con el almacenamiento de objetos on-premise que ya tenía en producción para otros usos. La idea central es simple: el operario consulta la terminal y siempre ve la versión vigente del plano, porque hay una sola fuente de verdad en lugar de copias dispersas.
 
-### Resultado
+## Resultado
 Mejor trazabilidad documental y menos errores de armado por versiones obsoletas de planos — el problema de origen (trabajar con el documento equivocado) deja de depender de que cada persona recuerde actualizar su copia en papel.

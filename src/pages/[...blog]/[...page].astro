@@ -58,7 +58,7 @@ const posts = await Promise.all(
     <div class="ml-container">
       <div class="ml-case-grid-3 ml-reveal" data-ml-reveal>
         {
-          posts.map((p) => (
+          posts.map((p, i) => (
             <a class="ml-case-card" href={p.href}>
               {p.featured && <span class="ml-case-badge">Destacado</span>}
               <div class="ml-case-img">
@@ -70,13 +70,14 @@ const posts = await Promise.all(
                     height={225}
                     aspectRatio="16:9"
                     layout="cover"
-                    loading="lazy"
+                    loading={i === 0 && currentPage === 1 ? 'eager' : 'lazy'}
+                    fetchpriority={i === 0 && currentPage === 1 ? 'high' : undefined}
                     decoding="async"
                   />
                 )}
               </div>
               <div class="ml-case-body">
-                <h3>{p.title}</h3>
+                <h2>{p.title}</h2>
                 <p>{p.summary}</p>
                 {p.tags && p.tags.length > 0 && (
                   <div class="ml-case-tags">

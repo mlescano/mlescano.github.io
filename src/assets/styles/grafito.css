@@ -635,6 +635,7 @@ p.ml-sub {
 .ml-case-body {
   padding: 22px;
 }
+.ml-case-body h2,
 .ml-case-body h3 {
   font-size: 16px;
   font-weight: 700;
@@ -929,8 +930,9 @@ p.ml-sub {
   font-weight: 700;
   margin: 2em 0 0.6em;
 }
+/* Los títulos de sección de los posts ahora son ## (h2); conservan el tamaño que tenían como h3 (20px). */
 .ml-prose h2 {
-  font-size: 26px;
+  font-size: 20px;
 }
 .ml-prose h3 {
   font-size: 20px;
