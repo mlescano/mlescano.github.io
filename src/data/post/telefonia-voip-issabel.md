@@ -1,5 +1,5 @@
 ---
-publishDate: 2026-02-01T00:00:00Z
+publishDate: 2025-02-01T00:00:00Z
 title: "Comunicaciones Unificadas: VoIP Issabel 5"
 excerpt: "Reemplacé la telefonía analógica por VoIP sobre Issabel 5 en contenedores, con troncales y seguridad SSL configuradas para poder extender el sistema a futuro."
 image: "~/assets/images/diagrams/voip-issabel.svg"

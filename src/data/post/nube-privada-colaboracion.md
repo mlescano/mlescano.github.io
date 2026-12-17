@@ -1,5 +1,6 @@
 ---
 publishDate: 2026-03-25T00:00:00Z
+draft: true
 title: "Almacenamiento de Objetos On-Premise con Minio"
 excerpt: "Evalué Nextcloud y Minio como almacenamiento de objetos propio: descarté el primero por no ajustarse a la necesidad real, y dejé el segundo en producción por su simplicidad."
 image: "~/assets/images/diagrams/minio-almacenamiento.svg"

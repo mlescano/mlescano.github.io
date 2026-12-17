@@ -1,54 +1,39 @@
 ---
-import '@fontsource-variable/montserrat';
+import '@fontsource-variable/manrope';
+import '@fontsource-variable/jetbrains-mono';
 ---
 
 <style is:inline is:global>
-  :root {
-    /* Tipografía Montserrat */
-    --aw-font-sans: 'Montserrat Variable';
-    --aw-font-serif: 'Montserrat Variable';
-    --aw-font-heading: 'Montserrat Variable';
-
-    /* Paleta "Grafito": gris azulado + mandarina, lima como acento secundario */
-    --aw-color-primary: #5e8a12;
-    --aw-color-secondary: #d9571b;
-    --aw-color-accent: #d9571b;
-
-    --aw-color-text-default: #131822;
-    --aw-color-text-muted: rgb(19 24 34 / 66%);
-    --aw-color-bg-page: #eef1f5;
-
-    --aw-color-bg-page-dark: #10141b;
-
-    /* Tokens propios del diseño (home, tarjetas, timeline, stack) */
-    --ml-bg-elev: #ffffff;
-    --ml-bg-elev-2: #e4e8ee;
-    --ml-border: #d8dee6;
-    --ml-border-strong: #c0c8d2;
-    --ml-dot: #dde3ea;
-    --ml-lime: #5e8a12;
-    --ml-lime-text: #ffffff;
-    --ml-accent: #d9571b;
-    --ml-accent-text: #ffffff;
-  }
-
+  /* Aurora: el sitio es oscuro (ui.theme: 'dark:only'). Paleta del favicon: dorado #FEC007, azul #0393E4, azul tinta #0269A8. */
+  :root,
   .dark {
-    --aw-color-primary: #8ace25;
-    --aw-color-secondary: #ff7a33;
-    --aw-color-accent: #ff7a33;
+    --aw-font-sans: 'Manrope Variable', Manrope, system-ui, sans-serif;
+    --aw-font-serif: 'Manrope Variable', Manrope, system-ui, sans-serif;
+    --aw-font-heading: 'Manrope Variable', Manrope, system-ui, sans-serif;
+    --aw-font-mono: 'JetBrains Mono Variable', 'JetBrains Mono', ui-monospace, monospace;
 
-    --aw-color-text-default: #e9ecf1;
-    --aw-color-text-muted: rgb(233 236 241 / 66%);
-    --aw-color-bg-page: #10141b;
+    --aw-color-primary: #0393e4;
+    --aw-color-secondary: #4db5f0;
+    --aw-color-accent: #fec007;
 
-    --ml-bg-elev: #161c26;
-    --ml-bg-elev-2: #1c232f;
-    --ml-border: #242c39;
-    --ml-border-strong: #38424f;
-    --ml-dot: #1c2430;
-    --ml-lime: #8ace25;
-    --ml-lime-text: #10141b;
-    --ml-accent: #ff7a33;
-    --ml-accent-text: #10141b;
+    --aw-color-text-default: #eef1f4;
+    --aw-color-text-muted: #9fabbd;
+    --aw-color-bg-page: #0b1019;
+    --aw-color-bg-page-dark: #0b1019;
+
+    --ml-bg-elev: #121a28;
+    --ml-bg-elev-2: #182234;
+    --ml-border: rgb(255 255 255 / 10%);
+    --ml-border-strong: rgb(255 255 255 / 20%);
+    --ml-dot: #182234;
+    --ml-lime: #4db5f0;
+    --ml-lime-text: #0b1019;
+    --ml-accent: #fec007;
+    --ml-accent-text: #131822;
+    --ml-gold: #fec007;
+    --ml-gold-soft: #3a2f0a;
+    --ml-blue: #0393e4;
+    --ml-blue-ink: #4db5f0;
+    --ml-blue-soft: #12344f;
   }
 </style>

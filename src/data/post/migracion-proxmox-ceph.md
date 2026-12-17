@@ -8,7 +8,7 @@ tags: ["Proxmox VE", "Ceph", "Alta disponibilidad"]
 highlights:
   - "Cluster Proxmox VE con Ceph y discos NVMe"
   - "Eliminación de puntos únicos de fallo"
-  - "Migración de más de 50 VMs desde ESXi"
+  - "Migración de hasta 20 VMs desde ESXi, sin interrupción del servicio"
 featured: true
 ---
 ### El Desafío
@@ -22,4 +22,4 @@ Para el almacenamiento configuré **Ceph** con los discos distribuidos entre los
 Con alta disponibilidad activa, si un host se cae o se apaga, las VM pasan a otro nodo sin que yo tenga que intervenir. Antes, sin HA, había que esperar a que el host volviera y a que alguien detectara la falla — algo que podía demorar unos 40 minutos. Ahora, con un apagado ordenado hay migración en vivo; ante una falla súbita de hardware, Proxmox reinicia la VM en otro nodo en cuestión de minutos.
 
 ### Resultado
-Migré más de 50 VMs desde el entorno ESXi anterior sin interrupción del servicio, eliminando los puntos únicos de fallo que tenía la infraestructura previa. El paso a virtualización open source, sumado a esta migración, fue la base de la reducción del 86% en costos operativos de infraestructura que logré al eliminar el licenciamiento.
+Migré hasta 20 VMs desde el entorno ESXi anterior sin interrupción del servicio, eliminando los puntos únicos de fallo que tenía la infraestructura previa. El paso a virtualización open source, sumado a esta migración, fue la base de la reducción del 86% en costos operativos de infraestructura que logré al eliminar el licenciamiento.

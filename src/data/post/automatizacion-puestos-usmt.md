@@ -1,6 +1,6 @@
 ---
 publishDate: 2026-04-17T00:00:00Z
-title: "Despliegue automatico Zero-Touch: USMT & Windows"
+title: "Despliegue automático Zero-Touch: USMT & Windows"
 excerpt: "Automaticé la migración de perfiles de usuario con USMT y PowerShell, para que el recambio de equipos sea un proceso repetible y no una tarea manual puesto por puesto."
 image: "~/assets/images/diagrams/usmt-automatizacion.svg"
 category: Automatización

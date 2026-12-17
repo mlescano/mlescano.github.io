@@ -1,0 +1,93 @@
+---
+// Trayectoria por año (pestañas). Estilos en ~/assets/styles/aurora.css (.au .ytab / .ypanel)
+export interface YearItem {
+  year: string;
+  titulo: string;
+  resumen: string;
+  status: string;
+  items: string[];
+  tags?: string[];
+}
+
+interface Props {
+  years: YearItem[];
+  defaultYear?: string;
+}
+
+const { years, defaultYear } = Astro.props;
+const initial = defaultYear ?? years.find((y) => y.status === 'En curso')?.year ?? years[years.length - 1]?.year;
+---
+
+<div class="yt" role="tablist" aria-label="Años del plan estratégico">
+  {
+    years.map((t) => (
+      <button
+        type="button"
+        role="tab"
+        class:list={['ytab', { on: t.year === initial }]}
+        data-year={t.year}
+        aria-selected={t.year === initial}
+        aria-controls={`plan-${t.year}`}
+        id={`tab-${t.year}`}
+      >
+        {t.year}
+      </button>
+    ))
+  }
+</div>
+
+{
+  years.map((t) => (
+    <div
+      class:list={['ypanel', { on: t.year === initial }]}
+      data-year-panel={t.year}
+      id={`plan-${t.year}`}
+      role="tabpanel"
+      aria-labelledby={`tab-${t.year}`}
+    >
+      <div class="yy" aria-hidden="true">
+        {t.year}
+      </div>
+      <div class="yb">
+        <div class="yh">
+          <h3>{t.titulo}</h3>
+          <span class="state">{t.status}</span>
+        </div>
+        <p class="ys">{t.resumen}</p>
+        <div class="chips">
+          {t.items.map((item) => (
+            <span class="chip">{item}</span>
+          ))}
+        </div>
+        {t.tags && t.tags.length > 0 && (
+          <div class="chips tg">
+            <b>Tecnologías</b>
+            {t.tags.map((tag) => (
+              <span class="chip t">{tag}</span>
+            ))}
+          </div>
+        )}
+      </div>
+    </div>
+  ))
+}
+
+<script>
+  function initYearTabs() {
+    const tabs = document.querySelectorAll<HTMLButtonElement>('.ytab[data-year]');
+    const panels = document.querySelectorAll<HTMLElement>('.ypanel[data-year-panel]');
+    if (!tabs.length) return;
+    tabs.forEach((tab) => {
+      tab.addEventListener('click', () => {
+        const year = tab.getAttribute('data-year');
+        tabs.forEach((t) => {
+          const on = t === tab;
+          t.classList.toggle('on', on);
+          t.setAttribute('aria-selected', on ? 'true' : 'false');
+        });
+        panels.forEach((p) => p.classList.toggle('on', p.getAttribute('data-year-panel') === year));
+      });
+    });
+  }
+  document.addEventListener('astro:page-load', initYearTabs);
+</script>

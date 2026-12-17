@@ -1,5 +1,6 @@
 ---
 publishDate: 2026-04-16T00:00:00Z
+draft: true
 title: "Observabilidad y Gestión Proactiva de Activos"
 excerpt: "Integré GLPI y MeshCentral para tener, por primera vez, un inventario de activos centralizado y soporte remoto fuera de banda sin depender de estar físicamente en cada puesto."
 image: "~/assets/images/diagrams/observabilidad-activos.svg"

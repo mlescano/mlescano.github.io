@@ -1,0 +1,12 @@
+---
+import { getHomePermalink } from '~/utils/permalinks';
+import { headerData } from '~/navigation';
+
+const { links, actions } = headerData;
+---
+
+<header class="au-nav" id="header">
+  <a class="br" href={getHomePermalink()}>Martín Lescano</a>
+  {links.map((l) => <a class="l" href={l.href}>{l.text}</a>)}
+  {actions.map((a) => <a class="cta" href={a.href}>{a.text}</a>)}
+</header>

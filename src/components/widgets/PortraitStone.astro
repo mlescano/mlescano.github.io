@@ -1,0 +1,22 @@
+---
+import { Image } from 'astro:assets';
+import retrato from '~/assets/images/retrato-martin.png';
+---
+
+<!-- Foto en "piedra zen" (variante B). La imagen se escala de forma uniforme (aspect-ratio 1/1, height auto), sin deformarse. -->
+<div class="ph">
+  <div class="stone">
+    <Image
+      src={retrato}
+      alt="Retrato de Martín Lescano"
+      widths={[400, 640, 800, 1024]}
+      sizes="(max-width: 1020px) 380px, 470px"
+      format="webp"
+      quality={85}
+      width={1024}
+      height={1024}
+      loading="eager"
+      decoding="async"
+    />
+  </div>
+</div>

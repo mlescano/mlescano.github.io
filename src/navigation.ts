@@ -2,14 +2,15 @@ import { getPermalink, getBlogPermalink, getAsset } from './utils/permalinks';
 
 export const headerData = {
   links: [
-    { text: 'Inicio', href: '#' },
-    { text: 'Sobre mí', href: '#sobre-mi' },
-    { text: 'Stack', href: '#stack' },
-    { text: 'Trayectoria', href: '#evolucion' },
-    { text: 'Proyectos', href: '#proyectos' },
-    { text: 'Habilidades', href: '#habilidades' },
+    { text: 'Alcance', href: '/#alcance' },
+    { text: 'Casos', href: '/#casos' },
+    { text: 'Cómo trabajo', href: '/#gestion' },
+    { text: 'Recorrido', href: '/#recorrido' },
+    { text: 'Trayectoria', href: '/#trayectoria' },
+    { text: 'Notas', href: '/#notas' },
+    { text: 'Blog', href: '/blog' },
   ],
-  actions: [{ text: 'Contacto', href: '#contacto' }],
+  actions: [{ text: 'Contacto', href: '/#contacto', variant: 'primary' }],
 };
 
 export const footerData = {

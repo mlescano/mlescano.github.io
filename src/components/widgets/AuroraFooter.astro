@@ -1,0 +1,19 @@
+---
+import { footerData } from '~/navigation';
+const { socialLinks, footNote } = footerData;
+---
+
+<footer class="au-foot">
+  <div class="wrap">
+    <span>{footNote.trim()}</span>
+    <span class="au-foot-links">
+      {
+        socialLinks.map((s) => (
+          <a href={s.href} target="_blank" rel="noopener" aria-label={s.ariaLabel}>
+            {s.ariaLabel}
+          </a>
+        ))
+      }
+    </span>
+  </div>
+</footer>

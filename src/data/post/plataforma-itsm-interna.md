@@ -1,23 +1,23 @@
 ---
 publishDate: 2026-05-01T00:00:00Z
-title: "Plataforma ITSM/CRM a Medida: Reemplazo de Herramienta Legacy"
-excerpt: "Plataforma ITSM/CRM a medida para una empresa industrial exportadora: reemplaza una herramienta legacy y unifica mesa de ayuda, proyectos, cambios, compras e inventario con trazabilidad completa entre áreas."
+title: "Plataforma propia de gestión del área de TI: soporte, proyectos, compras y mantenimiento"
+excerpt: "Plataforma propia para una empresa industrial exportadora: reemplaza una herramienta legacy y reúne mesa de ayuda, proyectos, cambios, compras, mantenimiento e inventario en un solo lugar, con trazabilidad entre áreas."
 image: "~/assets/images/diagrams/itsm-plataforma.svg"
 category: Gestión
 tags: ["Node.js", "React", "SQL Server", "Docker"]
 highlights:
-  - "Unifica mesa de ayuda, proyectos, cambios y compras en una sola plataforma"
+  - "Unifica soporte, proyectos, cambios, compras y mantenimiento en una sola plataforma"
   - "Trazabilidad completa entre ticket, proyecto, cambio y compra"
   - "Login con Active Directory (LDAP)"
 ---
 
 ### Contexto y problema
 
-En una empresa industrial exportadora, la gestión de TI estaba repartida entre una herramienta legacy, planillas, correos y carpetas compartidas. No había trazabilidad entre un pedido, un proyecto, un cambio y una compra: cada área llevaba su propio registro, por separado. Eso hacía difícil medir costos, disponibilidad y satisfacción, y generaba trabajo duplicado entre equipos.
+En una empresa industrial exportadora, la gestión del área de TI (soporte, proyectos, compras y mantenimiento) estaba repartida entre una herramienta legacy, planillas, correos y carpetas compartidas. No había trazabilidad entre un pedido, un proyecto, un cambio y una compra: cada área llevaba su propio registro, por separado. Eso hacía difícil medir costos, disponibilidad y satisfacción, y generaba trabajo duplicado entre equipos.
 
 ### Solución
 
-Diseñé y dirigí el desarrollo de una plataforma única que conecta mesa de ayuda, proyectos, cambios, compras, inventario, contratos y procesos. Cada registro muestra de dónde vino y permite volver a su origen, así que ya no hace falta reconstruir el historial a mano entre sistemas separados.
+Diseñé y dirigí el desarrollo de una plataforma única que conecta mesa de ayuda, proyectos, cambios, compras, mantenimiento, inventario, contratos y procesos. No es solo un sistema de tickets: es la gestión del área en un solo lugar. Cada registro muestra de dónde vino y permite volver a su origen, así que ya no hace falta reconstruir el historial a mano entre sistemas separados.
 
 ### Funcionalidades clave
 
