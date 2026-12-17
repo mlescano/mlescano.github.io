@@ -82,6 +82,13 @@ export const adaptOpenGraphImages = async (
           isUnpicCompatible(resolvedImage)
         ) {
           _image = (await unpicOptimizer(resolvedImage, [defaultWidth], defaultWidth, defaultHeight, 'jpg'))[0];
+        } else if (typeof resolvedImage === 'string' && resolvedImage.startsWith('/')) {
+          // Imagen estática en public/: se usa tal cual, sin pasar por el optimizador.
+          return {
+            url: String(new URL(resolvedImage, astroSite)),
+            width: image.width,
+            height: image.height,
+          };
         } else if (resolvedImage) {
           const dimensions =
             typeof resolvedImage !== 'string' && resolvedImage?.width <= defaultWidth

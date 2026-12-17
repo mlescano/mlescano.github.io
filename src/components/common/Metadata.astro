@@ -24,6 +24,12 @@ const {
   twitter = {},
 } = Astro.props;
 
+const adaptedOpenGraph = await adaptOpenGraphImages(
+  merge({}, { openGraph: METADATA?.openGraph }, { openGraph: { url: canonical, ...openGraph } }).openGraph,
+  Astro.site
+);
+const twitterImage = adaptedOpenGraph?.images?.[0]?.url;
+
 const seoProps: AstroSeoProps = merge(
   {
     title: '',
@@ -65,4 +71,5 @@ const seoProps: AstroSeoProps = merge(
 );
 ---
 
-<AstroSeo {...{ ...seoProps, openGraph: await adaptOpenGraphImages(seoProps?.openGraph, Astro.site) }} />
+<AstroSeo {...{ ...seoProps, openGraph: adaptedOpenGraph }} />
+{twitterImage && <meta name="twitter:image" content={twitterImage} />}

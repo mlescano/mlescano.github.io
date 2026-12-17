@@ -15,7 +15,7 @@ const metadata = {
 const alcance = [
   { num: '50', label: 'personas atendidas' },
   { num: '1', label: 'sede' },
-  { num: '3 + yo', label: 'equipo del área' },
+  { num: '4', label: 'integrantes en el equipo que lidero' },
   { num: 'hasta 20', label: 'VMs en el cluster Proxmox + Ceph' },
 ];
 
@@ -44,7 +44,7 @@ const roles = [
     cargo: 'Responsable de Área de TI · Especialista en Virtualización',
     empresa: 'Industria metalúrgica exportadora',
     periodo: 'feb 2021 – hoy',
-    nota: 'Área de 3 personas + yo. Atiendo a 50 personas en una sede.',
+    nota: 'Lidero un equipo de 4 integrantes. Atiendo a 50 personas en una sede.',
   },
   {
     cargo: 'Owner / Partner',
@@ -353,7 +353,7 @@ const chipsOf = (s: string) => s.split(' · ').map((x) => x.trim());
           <span class="pill">Córdoba, Argentina · Responsable de Área de TI desde 2021</span>
           <h1><span>Martín</span><span>Lescano</span></h1>
           <p class="sub">
-            Estoy a cargo de TI en una industria metalúrgica exportadora: 50 personas, una sede y un equipo de 3 más yo.
+            Estoy a cargo de TI en una industria metalúrgica exportadora: 50 personas, una sede y un equipo de 4 integrantes que lidero.
             Diseñé la plataforma de virtualización propia sobre Proxmox y Ceph, y el backup con réplica off-site.
           </p>
           <p class="rumbo">Mi objetivo es crecer hacia la dirección de áreas de TI.</p>
@@ -407,7 +407,7 @@ const chipsOf = (s: string) => s.split(' · ').map((x) => x.trim());
             alcance.map((a) => (
               <div class="tile sm rv">
                 <div class="n">
-                  {a.num === '50' || a.num === '1' ? (
+                  {a.num === '50' || a.num === '1' || a.num === '4' ? (
                     <span data-count={a.num}>{a.num}</span>
                   ) : a.num === 'hasta 20' ? (
                     <>

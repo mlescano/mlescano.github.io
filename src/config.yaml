@@ -19,9 +19,9 @@ metadata:
   openGraph:
     site_name: Martín Lescano
     images:
-      - url: '~/assets/images/og-image.png'
+      - url: '/og-aurora.png'
         width: 1200
-        height: 628
+        height: 630
     type: website
   twitter:
     cardType: summary_large_image

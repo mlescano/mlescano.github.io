@@ -3,10 +3,99 @@ import { getHomePermalink } from '~/utils/permalinks';
 import { headerData } from '~/navigation';
 
 const { links, actions } = headerData;
+// Menú móvil: todas las secciones de la home + Blog + Contacto
+const menuItems = [...links, ...actions];
 ---
 
 <header class="au-nav" id="header">
   <a class="br" href={getHomePermalink()}>Martín Lescano</a>
   {links.map((l) => <a class="l" href={l.href}>{l.text}</a>)}
-  {actions.map((a) => <a class="cta" href={a.href}>{a.text}</a>)}
+  {
+    actions.map((a) => (
+      <a class="cta" href={a.href}>
+        {a.text}
+      </a>
+    ))
+  }
+  <button
+    class="au-burger"
+    type="button"
+    aria-expanded="false"
+    aria-controls="au-menu"
+    aria-label="Abrir menú"
+    data-label-open="Abrir menú"
+    data-label-close="Cerrar menú"
+  >
+    <span aria-hidden="true"></span>
+    <span aria-hidden="true"></span>
+    <span aria-hidden="true"></span>
+  </button>
+  <nav class="au-menu" id="au-menu" aria-label="Menú principal" hidden>
+    <ul>
+      {
+        menuItems.map((l) => (
+          <li>
+            <a href={l.href} class={l.href === '/blog' ? 'is-blog' : undefined}>
+              {l.text}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </nav>
 </header>
+
+<script>
+  // Delegación en document: sigue funcionando después de navegar con View Transitions (ClientRouter).
+  const getParts = () => {
+    const header = document.getElementById('header');
+    const btn = header?.querySelector<HTMLButtonElement>('.au-burger');
+    const menu = header?.querySelector<HTMLElement>('#au-menu');
+    return { header, btn, menu };
+  };
+
+  const setOpen = (open: boolean, focusButton = false) => {
+    const { header, btn, menu } = getParts();
+    if (!header || !btn || !menu) return;
+    btn.setAttribute('aria-expanded', String(open));
+    btn.setAttribute('aria-label', (open ? btn.dataset.labelClose : btn.dataset.labelOpen) || '');
+    header.classList.toggle('menu-open', open);
+    menu.hidden = !open;
+    if (focusButton) btn.focus();
+  };
+
+  const isOpen = () => getParts().btn?.getAttribute('aria-expanded') === 'true';
+
+  document.addEventListener('click', (e) => {
+    const target = e.target as Element | null;
+    if (!target) return;
+    if (target.closest('.au-burger')) {
+      setOpen(!isOpen());
+      return;
+    }
+    if (!isOpen()) return;
+    const link = target.closest('#au-menu a');
+    if (link) {
+      setOpen(false);
+      return;
+    }
+    if (!target.closest('#header')) setOpen(false);
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && isOpen()) {
+      e.preventDefault();
+      setOpen(false, true);
+    }
+  });
+
+  // Si se pasa a escritorio con el menú abierto, se cierra.
+  const desktop = window.matchMedia('(min-width: 1021px)');
+  desktop.addEventListener('change', (e) => {
+    if (e.matches && isOpen()) setOpen(false);
+  });
+
+  document.addEventListener('astro:before-swap', () => {
+    if (isOpen()) setOpen(false);
+  });
+</script>
