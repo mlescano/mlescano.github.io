@@ -27,8 +27,8 @@ const resultados = [
     ctx: 'Al pasar de VMware ESXi a virtualización open source y eliminar el licenciamiento.',
   },
   {
-    num: '~22 h → < 4 h',
-    label: 'restauración del servidor más grande (estimado)',
+    num: '80%',
+    label: 'menos tiempo de restauración del servidor más grande (estimado)',
     ctx: '50 GB de sistema, 500 GB de datos y 250 GB de base de datos. Falta confirmarlo con una prueba de restauración completa.',
   },
   {
@@ -104,11 +104,11 @@ const casos = [
     slug: 'integracion-proxmox-backup',
     titulo: 'Backup y recuperación ante desastres',
     problema:
-      'Restaurar el servidor más grande tardaba cerca de 22 horas, sobre red Cat5e y discos mecánicos. No era aceptable para una operación crítica.',
+      'Sobre red Cat5e y discos mecánicos, restaurar el servidor más grande llevaba demasiado tiempo para una operación crítica.',
     decision:
       'Integré Proxmox Backup Server con el cluster y con Veeam B&R, por un enlace SFP+ de 10 Gbps. Backups incrementales con verificación de integridad y réplica off-site.',
     resultado:
-      'Restauración estimada en menos de 4 horas para ese mismo servidor (en las pruebas que pude medir, entre 1 y 1,5 horas). Sigue siendo una estimación hasta hacer una prueba completa.',
+      'El tiempo de restauración estimado de ese mismo servidor bajó más de un 80%, y en las pruebas que pude medir bajó todavía más. Sigue siendo una estimación hasta hacer una prueba completa.',
   },
   {
     slug: 'planificacion-estrategica',
@@ -582,7 +582,7 @@ const chipsOf = (s: string) => s.split(' · ').map((x) => x.trim());
       <div class="wrap">
         <div class="sh rv">
           <div class="kick">Notas</div>
-          <h2>Lo que <em>escribí</em> en el camino.</h2>
+          <h2>Lo que <em>solucioné</em> en el camino.</h2>
         </div>
         <div class="notes">
           {
@@ -606,8 +606,8 @@ const chipsOf = (s: string) => s.split(' · ').map((x) => x.trim());
 
     <section class="contact" id="contacto">
       <div class="wrap">
-        <div class="kick" style="justify-content:center">Contacto</div>
-        <h2 class="rv"><span>¿Charlamos?</span></h2>
+        <div class="kick" style="justify-content:center">LinkedIn · GitHub</div>
+        <h2 class="rv"><span>Contacto profesional</span></h2>
         <div class="acts">
           <a class="btn pr" href="https://www.linkedin.com/in/martinlescano/" target="_blank" rel="noopener"
             >LinkedIn <span aria-hidden="true">↗</span></a
