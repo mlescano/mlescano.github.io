@@ -387,11 +387,17 @@ const chipsOf = (s: string) => s.split(' · ').map((x) => x.trim());
             resultados.slice(1).map((r) => (
               <div class="tile mid rv">
                 <div class="eyebrow">Resultado</div>
-                <div class="n flow">
-                  <span>{flow(r.num)[0]}</span>
-                  <i>→</i>
-                  <span class="g">{flow(r.num)[1]}</span>
-                </div>
+                {r.num.includes('→') ? (
+                  <div class="n flow">
+                    <span>{flow(r.num)[0]}</span>
+                    <i>→</i>
+                    <span class="g">{flow(r.num)[1]}</span>
+                  </div>
+                ) : (
+                  <div class="n flow">
+                    <span>{r.num}</span>
+                  </div>
+                )}
                 <div class="l">{r.label}</div>
                 <p>{r.ctx}</p>
               </div>
